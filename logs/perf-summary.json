@@ -1,23 +1,23 @@
 {
-  "date": "2026-06-05T06:18:57.179Z",
+  "date": "2026-06-05T06:38:38.602Z",
   "file": "corpus.txt",
   "totalWords": 200000,
   "benchmarks": [
     {
       "concurrency": 1,
-      "timeMs": 19.14,
+      "timeMs": 22.37,
       "totalWords": 200000,
       "uniqueWords": 116
     },
     {
       "concurrency": 4,
-      "timeMs": 6.3,
+      "timeMs": 6.53,
       "totalWords": 200000,
       "uniqueWords": 116
     },
     {
       "concurrency": 8,
-      "timeMs": 5.65,
+      "timeMs": 9.2,
       "totalWords": 200000,
       "uniqueWords": 116
     }
