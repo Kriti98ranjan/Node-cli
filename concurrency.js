@@ -1,0 +1,8 @@
+const fs = require('fs');
+const { performance } = require('perf_hooks');
+const text = fs.readFileSync('corpus.txt','utf8');
+const allWords = text.toLowerCase().replace(/[^a-z\s]/g,'').split(/\s+/).filter(Boolean);
+function processChunk(chunk){ const freq={}; chunk.forEach(w=>{freq[w]=(freq[w]||0)+1;}); return freq; }
+function mergeFreq(results){ const merged={}; results.forEach(freq=>{ Object.entries(freq).forEach(([w,c])=>{merged[w]=(merged[w]||0)+c;}); }); return merged; }
+async function runWithConcurrency(level){ const size=Math.ceil(allWords.length/level); const chunks=Array.from({length:level},(_,i)=>allWords.slice(i*size,(i+1)*size)); const start=performance.now(); const results=await Promise.all(chunks.map(c=>Promise.resolve(processChunk(c)))); const merged=mergeFreq(results); const end=performance.now(); return {concurrency:level,timeMs:parseFloat((end-start).toFixed(2)),totalWords:allWords.length,uniqueWords:Object.keys(merged).length}; }
+async function main(){ console.log('\nRunning Concurrency Benchmark...\n'); const levels=[1,4,8]; const perfResults=[]; for(const level of levels){ const result=await runWithConcurrency(level); perfResults.push(result); console.log('Concurrency '+level+' : '+result.timeMs+' ms | Unique Words: '+result.uniqueWords); } const summary={date:new Date().toISOString(),file:'corpus.txt',totalWords:allWords.length,benchmarks:perfResults}; if(!fs.existsSync('logs')) fs.mkdirSync('logs'); fs.writeFileSync('logs/perf-summary.json',JSON.stringify(summary,null,2)); console.log('\nSaved -> logs/perf-summary.json'); } main();

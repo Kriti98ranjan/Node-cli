@@ -1,0 +1,25 @@
+{
+  "date": "2026-06-05T06:18:57.179Z",
+  "file": "corpus.txt",
+  "totalWords": 200000,
+  "benchmarks": [
+    {
+      "concurrency": 1,
+      "timeMs": 19.14,
+      "totalWords": 200000,
+      "uniqueWords": 116
+    },
+    {
+      "concurrency": 4,
+      "timeMs": 6.3,
+      "totalWords": 200000,
+      "uniqueWords": 116
+    },
+    {
+      "concurrency": 8,
+      "timeMs": 5.65,
+      "totalWords": 200000,
+      "uniqueWords": 116
+    }
+  ]
+}
