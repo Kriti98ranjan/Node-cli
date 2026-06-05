@@ -1,0 +1,56 @@
+{
+  "totalWords": 200000,
+  "uniqueWords": 100,
+  "filteredWords": 172240,
+  "minLenUsed": 5,
+  "longestWord": {
+    "word": "reprehenderit",
+    "chars": 13
+  },
+  "shortestWord": {
+    "word": "dolor",
+    "chars": 5
+  },
+  "topWords": [
+    {
+      "word": "velit",
+      "count": 1814
+    },
+    {
+      "word": "ipsum",
+      "count": 1810
+    },
+    {
+      "word": "nostrud",
+      "count": 1808
+    },
+    {
+      "word": "veniam",
+      "count": 1800
+    },
+    {
+      "word": "blandit",
+      "count": 1793
+    },
+    {
+      "word": "deserunt",
+      "count": 1790
+    },
+    {
+      "word": "vulputate",
+      "count": 1788
+    },
+    {
+      "word": "risus",
+      "count": 1788
+    },
+    {
+      "word": "aliquet",
+      "count": 1783
+    },
+    {
+      "word": "irure",
+      "count": 1778
+    }
+  ]
+}
