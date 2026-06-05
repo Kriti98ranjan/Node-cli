@@ -29,4 +29,5 @@ stats.topWords.forEach((w,i)=>console.log((i+1)+'.', w.word, '-', w.count, 'time
 console.log('=====================================\n');
 if(!fs.existsSync('output')) fs.mkdirSync('output');
 fs.writeFileSync('output/stats.json',JSON.stringify(stats,null,2));
-console.log('Saved -> output/stats.json');
+console.log('Saved -> output/stats.json'); 
+// --minLen flag: filters words by minimum character length 
